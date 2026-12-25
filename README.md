@@ -1,3 +1,89 @@
+<!-- SECOURSES:START -->
+<div align="center">
+
+# ControlNet for Stable Diffusion: Control Images With Pose, Depth and Edges
+
+**The original ControlNet code by lllyasviel: a sketch, an edge map, a depth map or a human pose controls the layout of the image, and the prompt controls its content.**
+
+<a href="https://www.patreon.com/posts/86307255"><img src="https://img.shields.io/badge/Patreon-Get%20the%20files-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" alt="Automatic1111 SD Web UI 1-Click Installer: SDXL, ControlNet, xFormers"></a>
+<a href="https://furkangozukara.com/apps/automatic1111-sd-web-ui-1-click-installer-sdxl-controlnet-xformers/"><img src="https://img.shields.io/badge/Guide-furkangozukara.com-0EA5E9?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white" alt="Guide on furkangozukara.com"></a>
+<a href="https://www.youtube.com/watch?v=YJebdQ30UZQ"><img src="https://img.shields.io/badge/YouTube-SECourses-C50C0C?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="SECourses video tutorial on YouTube"></a>
+<a href="https://discord.com/servers/software-engineering-courses-secourses-772774097734074388"><img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="SECourses Discord community"></a>
+
+</div>
+
+> [!IMPORTANT]
+> **This copy is made for SECourses Patreon members.** Get the 1-click installer, the files and every update from this Patreon post: **[Automatic1111 SD Web UI 1-Click Installer: SDXL, ControlNet, xFormers](https://www.patreon.com/posts/86307255)**
+>
+> Not a member, or have a question about the SECourses files? Ask me through [the About page of furkangozukara.com](https://furkangozukara.com/about/).
+>
+> Original project: [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet)
+
+ControlNet adds an extra condition to Stable Diffusion. An uploaded picture becomes edges, lines, a pose or a depth map, and the new image keeps that structure while the prompt decides the rest. This is the original project by lllyasviel, with one line from SECourses that links to our tutorial.
+
+The first video below installs this repository on a Windows PC and tests its apps. For daily use, the SECourses Automatic1111 installer sets up the ControlNet extension and has an optional downloader for all ControlNet models.
+
+## 📺 Video tutorials
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=YJebdQ30UZQ"><img src="https://img.youtube.com/vi/YJebdQ30UZQ/maxresdefault.jpg" width="100%" alt="AI That Keeps Your Sketch&#x27;s Shape: ControlNet User Scribbles in Stable Diffusion, First Try (2023)"></a><br><a href="https://www.youtube.com/watch?v=YJebdQ30UZQ"><b>AI That Keeps Your Sketch&#x27;s Shape: ControlNet User Scribbles in Stable Diffusion, First Try (2023)</b></a><br><a href="https://furkangozukara.com/videos/transform-your-sketches-into-masterpieces-with-stable-diffusion/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=vhqqmkTBMlU"><img src="https://img.youtube.com/vi/vhqqmkTBMlU/maxresdefault.jpg" width="100%" alt="Turn Sketches Into Finished Art With ControlNet in Automatic1111: Full 2023 Stable Diffusion Guide"></a><br><a href="https://www.youtube.com/watch?v=vhqqmkTBMlU"><b>Turn Sketches Into Finished Art With ControlNet in Automatic1111: Full 2023 Stable Diffusion Guide</b></a><br><a href="https://furkangozukara.com/videos/sketches-into-epic-art-with-1-click-a-guide-to-stable-diffusion/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=3E5fhFQUVLo"><img src="https://img.youtube.com/vi/3E5fhFQUVLo/maxresdefault.jpg" width="100%" alt="Scannable QR Code Art, Object Removal and Outpainting: Stable Diffusion ControlNet 1.1 Guide (2023)"></a><br><a href="https://www.youtube.com/watch?v=3E5fhFQUVLo"><b>Scannable QR Code Art, Object Removal and Outpainting: Stable Diffusion ControlNet 1.1 Guide (2023)</b></a><br><a href="https://furkangozukara.com/videos/scannable-qr-code-art-object-removal-and-outpainting-stable-diffusion/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=8Qf4x3-DFf4"><img src="https://img.youtube.com/vi/8Qf4x3-DFf4/maxresdefault.jpg" width="100%" alt="No GPU? Run Automatic1111 and Every ControlNet Model on a Cheap RunPod Cloud GPU (2024)"></a><br><a href="https://www.youtube.com/watch?v=8Qf4x3-DFf4"><b>No GPU? Run Automatic1111 and Every ControlNet Model on a Cheap RunPod Cloud GPU (2024)</b></a><br><a href="https://furkangozukara.com/videos/no-gpu-run-automatic1111-and-every-controlnet-model-on-a-cheap-runpod/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=ot5GkaxHPzk"><img src="https://img.youtube.com/vi/ot5GkaxHPzk/maxresdefault.jpg" width="100%" alt="Generative Fill for Free in Stable Diffusion: Mask Part of a Photo and ControlNet Fills It (2023)"></a><br><a href="https://www.youtube.com/watch?v=ot5GkaxHPzk"><b>Generative Fill for Free in Stable Diffusion: Mask Part of a Photo and ControlNet Fills It (2023)</b></a><br><a href="https://furkangozukara.com/videos/stable-diffusion-now-has-the-photoshop-generative-fill-feature-with/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=C_mJI4U23nQ"><img src="https://img.youtube.com/vi/C_mJI4U23nQ/maxresdefault.jpg" width="100%" alt="Make Epic 3D Text Art From Plain Text With Stable Diffusion ControlNet (Free, 2023)"></a><br><a href="https://www.youtube.com/watch?v=C_mJI4U23nQ"><b>Make Epic 3D Text Art From Plain Text With Stable Diffusion ControlNet (Free, 2023)</b></a><br><a href="https://furkangozukara.com/videos/generate-text-arts-fantastic-logos-by-using-controlnet-stable/">Chapters, notes and transcript</a></td>
+</tr>
+</table>
+
+<details><summary><b>More related videos (2)</b></summary>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=tXaQAkOgezQ"><img src="https://img.youtube.com/vi/tXaQAkOgezQ/maxresdefault.jpg" width="100%" alt="Copy the Style of One Image Onto Another With Stable Diffusion: ControlNet Style Transfer (2023)"></a><br><a href="https://www.youtube.com/watch?v=tXaQAkOgezQ"><b>Copy the Style of One Image Onto Another With Stable Diffusion: ControlNet Style Transfer (2023)</b></a><br><a href="https://furkangozukara.com/videos/new-style-transfer-extension-controlnet-of-automatic1111-stable/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=iFRdrRyAQdQ"><img src="https://img.youtube.com/vi/iFRdrRyAQdQ/maxresdefault.jpg" width="100%" alt="Pose AI Characters the Way You Want: ControlNet OpenPose Editor for Stable Diffusion (2023)"></a><br><a href="https://www.youtube.com/watch?v=iFRdrRyAQdQ"><b>Pose AI Characters the Way You Want: ControlNet OpenPose Editor for Stable Diffusion (2023)</b></a><br><a href="https://furkangozukara.com/videos/fantastic-new-controlnet-openpose-editor-extension-image-mixing/">Chapters, notes and transcript</a></td>
+</tr>
+</table>
+
+</details>
+
+## 📖 Guides on furkangozukara.com
+
+- [Automatic1111 SD Web UI 1-Click Installer: SDXL, ControlNet, xFormers](https://furkangozukara.com/apps/automatic1111-sd-web-ui-1-click-installer-sdxl-controlnet-xformers/): Automatic1111 SD Web UI 1-click installer V13 for Windows, RunPod and Massed Compute with ADetailer, ControlNet, Deforum and xFormers, tested on an RTX 5090.
+- [Z-Image Turbo Tutorial: LoRA Training, ControlNet Union & Presets](https://furkangozukara.com/apps/z-image-turbo-tutorial-lora-training-controlnet-union-presets/): Z-Image Turbo step by step: generate with ready SwarmUI presets, add Fun ControlNet Union and train LoRAs with Ostris AI Toolkit on GPUs from 6 GB.
+- [RunPod Storage Network Volume Tutorial With Automatic1111 & ControlNet](https://furkangozukara.com/apps/runpod-storage-network-volume-tutorial-with-automatic1111-controlnet/): RunPod Storage Network Volume tutorial: permanent storage you can mount on any GPU, plus the latest Automatic1111 with all ControlNet models and InstantID.
+- [AI Image Generation and Editing Apps](https://furkangozukara.com/topics/ai-image/): Text-to-image and image editing apps and guides: Qwen Image, FLUX, HiDream, SANA, Forge, Automatic1111, InstantID, IC-Light, background removal and more.
+
+## 🧩 Related SECourses apps and posts
+
+- **[Stable Diffusion WebUI Forge NEO: 1-Click Installer for Windows & Cloud](https://www.patreon.com/posts/138694680)**: Forge NEO is the up-to-date, maintained Forge Web UI; the installer sets it up with Torch 2.13.0, CUDA 13 and precompiled xFormers and Flash Attention. ([guide](https://furkangozukara.com/apps/stable-diffusion-webui-forge-neo-1-click-installer-for-windows-cloud/))
+- **[SwarmUI Auto Installer & Ultimate Image and Video Model Downloader](https://www.patreon.com/posts/114517862)**: SwarmUI auto installer with extensions plus a unified AI models downloader for SwarmUI, ComfyUI, Automatic1111 and Forge, with 105 ready SwarmUI presets. ([guide](https://furkangozukara.com/apps/swarmui-auto-installer-ultimate-image-and-video-model-downloader/))
+- **[InstantID Gradio App: 1-Click Face Transfer With Xinsir ControlNet](https://www.patreon.com/posts/118469722)**: InstantID Gradio app transfers a face from one photo into new SDXL images with Xinsir ControlNet; block swap lowers 1280x1280 runs to 8.25 GB VRAM. ([guide](https://furkangozukara.com/apps/instantid-gradio-app-1-click-face-transfer-with-xinsir-controlnet/))
+
+## ❓ Questions and answers
+
+**What does ControlNet do in Stable Diffusion?**
+
+It makes the new image follow the structure of a picture you give it, such as edges, a sketch, a depth map or a body pose, while the text prompt controls the content.
+
+**How do I install ControlNet for Automatic1111?**
+
+The [Automatic1111 installer on Patreon](https://www.patreon.com/posts/86307255) installs the ControlNet extension, and a second file downloads the ControlNet models.
+
+## 🔗 SECourses links
+
+[Patreon](https://www.patreon.com/c/SECourses) · [furkangozukara.com](https://furkangozukara.com/) · [YouTube](https://www.youtube.com/@SECourses) · [Discord](https://discord.com/servers/software-engineering-courses-secourses-772774097734074388) · [Stable Diffusion and generative AI hub](https://github.com/FurkanGozukara/Stable-Diffusion) · [About Dr. Furkan Gözükara](https://furkangozukara.com/about/)
+
+---
+
+## Original project README
+
+<!-- SECOURSES:END -->
+
 # ControlNet
 
 Official implementation of [Adding Conditional Control to Text-to-Image Diffusion Models](https://github.com/lllyasviel/ControlNet/raw/main/github_page/control.pdf).
